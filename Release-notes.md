@@ -1,0 +1,28 @@
+## Meta-packages
+### pb-assembly `0.2.5`
+* `pb-falcon` -> `0.0.3`
+* `htslib` -> `0.19`
+* `pbmm2` -> `0.12`
+* et al.
+
+## Packages
+### pb-falcon `0.0.3`
+(08 Oct 2018 -> 14 Jan 2019)
+
+* Falcon
+  * Added a threshold for repetitive k-mers in `src/c/falcon.c` (falcon-consensus). This prevents a combinatorial explosion in cases of very large low-complexity sequences.
+  * Fixed DBdust user-settings propagation; added `ovlp_DBdust_option`, like `pa_DBdust_option`.
+  * Always using -a for DBsplit; we now filter subreads *before* reads are in the Dazzler DB.
+    * That filter now includes the `streamed-longest` option.
+  * Stop calling `time` in `bam2dexta`.
+    * This fixed a crash on some platforms.
+* Falcon_unzip
+  * Switch from pbalign (blasr) to pbmm2 (minimap2), by default, for alignment before `variantCaller` (arrow).
+  * Stop ignoring errors in `variantCaller`, by default.
+  * Fixed a crash under `3-unzip/0-phasing` (in `falcon_unzip.proto.main_augment_pb`)
+    * Removed raising of an exception in case sketchy contigs are encountered from FALCON. It turns out that FALCON actually can generate those, which can break the execution. The raise was successful in catching this issue though, and now we know that we need to debug FALCON. However, instead of failing in Unzip, we will just log the problem, end return an empty list of regions. This will have an effect that all reads for this contig will be marked as unphased, and no haplotigs will be generated.
+* Falcon-phase
+  * Several bug-fixes; synced with Phase-Genomics upstream.
+  * Added job.step sections for bwa/nucmer.
+* Daligner suite
+  * Synced with upstream repos (thegenemyers).
