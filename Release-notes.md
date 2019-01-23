@@ -11,7 +11,7 @@
 * Falcon_unzip
   * Use all subreads for polishing. (We used to use only 1 per zmw, same as assembly typically.)
 
-### pb-falcon `0.0.3`
+### pb-falcon `0.2.5`
 (08 Oct 2018 -> 14 Jan 2019)
 
 * Falcon
