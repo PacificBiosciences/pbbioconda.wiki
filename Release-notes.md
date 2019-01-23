@@ -1,8 +1,8 @@
 ## Meta-packages
-### pb-assembly `0.2.5`
-* `pb-falcon` -> `0.0.3`
+### pb-assembly `0.0.3`
+* `pb-falcon` -> `0.2.5`
 * `htslib` -> `1.9`
-* `pbmm2` -> `0.12`
+* `pbmm2` -> `0.12.0`
 * et al.
 
 ## Packages
