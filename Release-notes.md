@@ -14,8 +14,10 @@ This version is just an attempt to deal with the `openssl` problems in conda. No
 (?? ??? 2019 -> 08 Oct 2018)
 * Falcon_unzip
   * Use all subreads for polishing. (We used to use only 1 per zmw, same as assembly typically.)
+  * The "IntervalTree" API has changed between versions, and no longer provides the `search` function. Unzip now handles both old and new API for fetching interval overlaps.
 * Falcon
   * Another fix for new `msgpack` in PyPI.
+
 
 ### pb-falcon `0.2.5`
 (08 Oct 2018 -> 14 Jan 2019)
