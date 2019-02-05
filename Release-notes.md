@@ -30,8 +30,7 @@ This version is just an attempt to deal with the `openssl` problems in conda. No
 * Falcon_unzip
   * Switch from pbalign (blasr) to pbmm2 (minimap2), by default, for alignment before `variantCaller` (arrow).
   * Stop ignoring errors in `variantCaller`, by default.
-  * Fixed a crash under `3-unzip/0-phasing` (in `falcon_unzip.proto.main_augment_pb`)
-    * `Exception: FATAL ERROR: Cycles in the graph?`
+  * Fixed a crash: `Exception: FATAL ERROR: Cycles in the graph?`
     * Removed raising of an exception in case sketchy contigs are encountered from FALCON. It turns out that FALCON actually can generate those, which can break the execution. The raise was successful in catching this issue though, and now we know that we need to debug FALCON. However, instead of failing in Unzip, we will just log the problem, end return an empty list of regions. This will have an effect that all reads for this contig will be marked as unphased, and no haplotigs will be generated.
 * Falcon-phase
   * Several bug-fixes; synced with Phase-Genomics upstream.
