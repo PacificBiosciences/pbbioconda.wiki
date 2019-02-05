@@ -1,4 +1,8 @@
 ## Meta-packages
+### pb-assembly `0.0.4`
+This version is just an attempt to deal with the `openssl` problems in conda. No joy so far.
+* See https://github.com/conda-forge/conda-forge.github.io/issues/701
+
 ### pb-assembly `0.0.3`
 * `pb-falcon` -> `0.2.5`
 * `htslib` -> `1.9`
@@ -10,6 +14,8 @@
 (?? ??? 2019 -> 08 Oct 2018)
 * Falcon_unzip
   * Use all subreads for polishing. (We used to use only 1 per zmw, same as assembly typically.)
+* Falcon
+  * Another fix for new `msgpack` in PyPI.
 
 ### pb-falcon `0.2.5`
 (08 Oct 2018 -> 14 Jan 2019)
