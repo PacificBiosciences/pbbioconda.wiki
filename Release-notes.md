@@ -12,9 +12,10 @@
 
 ## Packages
 ### pb-falcon `0.2.6`
-(14 Jan 2019 -> 21 Feb 2019)
+(14 Jan 2019 -> 28 Feb 2019)
 * Falcon_unzip
   * Use all subreads for polishing. (We used to use only 1 per zmw, same as assembly typically.)
+    * *Only* if `[Unzip]polish_include_zmw_all_subreads` is "true".
   * The "IntervalTree" API has changed between versions, and no longer provides the `search` function. Unzip now handles both old and new API for fetching interval overlaps.
 * Falcon
   * Another fix for new `msgpack` in PyPI.
