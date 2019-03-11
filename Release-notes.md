@@ -3,6 +3,7 @@
 * `pb-falcon` -> `0.2.6`
 * An attempt to deal with the `openssl` problems in conda. No joy so far.
 * See https://github.com/conda-forge/conda-forge.github.io/issues/701
+* `python-consensuscore2` -> `3.4.1` (`conda update -all` if needed)
 
 ### pb-assembly `0.0.3`
 * `pb-falcon` -> `0.2.5`
