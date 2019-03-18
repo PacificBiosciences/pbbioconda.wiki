@@ -17,6 +17,7 @@
 * Falcon_unzip
   * Use all subreads for polishing. (We used to use only 1 per zmw, same as assembly typically.)
     * *Only* if `[Unzip]
+
 polish_include_zmw_all_subreads` is "true".
   * The "IntervalTree" API has changed between versions, and no longer provides the `search` function. Unzip now handles both old and new API for fetching interval overlaps.
 * Falcon
