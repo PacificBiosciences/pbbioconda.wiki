@@ -12,12 +12,20 @@
 * et al.
 
 ## Packages
+### pb-falcon `0.2.7` (soon)
+(28 Feb 2019 -> 19 Apr 2019)
+* Falcon_unzip 1.1.8
+  * Use `Gcpp` instead of `GenomicConsensus`
+* Falcon `1.2.8`
+* pypeFLOW `2.2.0`
+
 ### pb-falcon `0.2.6`
 (14 Jan 2019 -> 28 Feb 2019)
-* Falcon_unzip
+* Falcon_unzip 1.1.5
   * Use all subreads for polishing. (We used to use only 1 per zmw, same as assembly typically.)
     * *Only* if `[Unzip]polish_include_zmw_all_subreads` is "true".
   * The "IntervalTree" API has changed between versions, and no longer provides the `search` function. Unzip now handles both old and new API for fetching interval overlaps.
+  * Use `pbmm2` instead of `blasr` by default. (`[Unzip]polish_use_blasr = true` for blasr.)
 * Falcon
   * Another fix for new `msgpack` in PyPI.
 
