@@ -14,9 +14,9 @@
 ## Packages
 ### pb-falcon `0.2.7` (soon)
 (28 Feb 2019 -> 19 Apr 2019)
-* Falcon_unzip 1.1.8
+* Falcon_unzip `1.2.0`
   * Use `Gcpp` instead of `GenomicConsensus`
-* Falcon `1.2.8`
+* Falcon `1.3.0`
 * pypeFLOW `2.2.0`
 
 ### pb-falcon `0.2.6`
