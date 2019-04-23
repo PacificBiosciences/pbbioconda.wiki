@@ -1,4 +1,9 @@
 ## Meta-packages
+
+### pb-assembly `0.0.5`
+* `pb-falcon` -> `0.2.7`
+* `pbgcpp` -> `0.0.1`
+
 ### pb-assembly `0.0.4`
 * `pb-falcon` -> `0.2.6`
 * An attempt to deal with the `openssl` problems in conda. No joy so far.
@@ -12,8 +17,8 @@
 * et al.
 
 ## Packages
-### pb-falcon `0.2.7` (soon)
-(28 Feb 2019 -> 19 Apr 2019)
+### pb-falcon `0.2.7`
+(28 Feb 2019 -> 23 Apr 2019)
 * Falcon_unzip `1.2.0`
   * Use `Gcpp` instead of `GenomicConsensus`
 * Falcon `1.3.0`
