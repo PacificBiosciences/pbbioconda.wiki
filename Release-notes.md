@@ -26,6 +26,7 @@
 * Python3.6 and Python3.7!
 * Python2.7 is no longer supported.
 * New experimental `ccs` target workflow.
+* Fixes bugs in `0.3.0`, which should not be used.
 
 ### pb-falcon `0.2.7`
 (28 Feb 2019 -> 23 Apr 2019)
