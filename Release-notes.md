@@ -1,5 +1,10 @@
 ## Meta-packages
 
+### pb-assembly `0.0.6`
+* Python3.6 and Python3.7!
+* Python2.7 is no longer supported.
+* `pb-falcon` -> `0.3.0`
+
 ### pb-assembly `0.0.5`
 * `pb-falcon` -> `0.2.7`
 * `pbgcpp` -> `0.0.1`
@@ -17,6 +22,11 @@
 * et al.
 
 ## Packages
+### pb-falcon `0.3.0`
+* Python3.6 and Python3.7!
+* Python2.7 is no longer supported.
+* New experimental `ccs` target workflow.
+
 ### pb-falcon `0.2.7`
 (28 Feb 2019 -> 23 Apr 2019)
 * Falcon_unzip `1.2.0`
