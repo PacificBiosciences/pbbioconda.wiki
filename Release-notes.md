@@ -3,7 +3,7 @@
 ### pb-assembly `0.0.6`
 * Python3.6 and Python3.7!
 * Python2.7 is no longer supported.
-* `pb-falcon` -> `0.3.0`
+* `pb-falcon` -> `0.3.1`
 
 ### pb-assembly `0.0.5`
 * `pb-falcon` -> `0.2.7`
@@ -22,7 +22,7 @@
 * et al.
 
 ## Packages
-### pb-falcon `0.3.0`
+### pb-falcon `0.3.1`
 * Python3.6 and Python3.7!
 * Python2.7 is no longer supported.
 * New experimental `ccs` target workflow.
