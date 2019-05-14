@@ -22,6 +22,13 @@
 * et al.
 
 ## Packages
+### pb-falcon `0.3.2`
+* Add `pysam` dependency
+* `falcon_unzip`
+  * Stop checking for `pbalign` (since we normally use `pbmm2`)
+* `falcon_kit`
+  * Fix `use_subsampling`
+
 ### pb-falcon `0.3.1`
 * Python3.6 and Python3.7!
 * Python2.7 is no longer supported.
