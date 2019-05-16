@@ -26,6 +26,7 @@
 * Add `pysam` dependency
 * `falcon_unzip`
   * Stop checking for `pbalign` (since we normally use `pbmm2`)
+  * Fix empty `grep` bug properly.
 * `falcon_kit`
   * Fix `use_subsampling`
 
