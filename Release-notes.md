@@ -3,7 +3,7 @@
 ### pb-assembly `0.0.6`
 * Python3.6 and Python3.7!
 * Python2.7 is no longer supported.
-* `pb-falcon` -> `0.3.1`
+* `pb-falcon` >= `0.3.1`
 
 ### pb-assembly `0.0.5`
 * `pb-falcon` -> `0.2.7`
@@ -22,6 +22,10 @@
 * et al.
 
 ## Packages
+### pb-falcon `0.3.3`
+* `falcon_unzip`
+  * Import bug-fixes for the `ccs` assembly target
+
 ### pb-falcon `0.3.2`
 * Add `pysam` dependency
 * `falcon_unzip`
