@@ -18,7 +18,7 @@ samtools fastq {movie}.bam > {movie}.fastq
 cat {movie}.fastq > {falcon_unzip_input}.fastq
 ```
 
-3. Run FALCON with the HiFi fasta input in the general section. For additional details see [FALCON/FALCON-Unzip documentation](https://github.com/PacificBiosciences/pb-assembly). 
+3. Edit and run the FALCON config, be sure `input_type = preads` and include the FASTA fofn. For additional details see [FALCON/FALCON-Unzip documentation](https://github.com/PacificBiosciences/pb-assembly). 
 ```
  [General]
  input_type = preads
