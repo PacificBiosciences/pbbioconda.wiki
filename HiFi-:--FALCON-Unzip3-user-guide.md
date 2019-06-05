@@ -77,3 +77,9 @@ Falcon uses FASTA and Falcon-Unzip uses FASTQ for polishing. It's important that
 > How long does HiFi FALCON-Unzip take?
 
 HiFi FALCON-Unzip is faster than traditional FALCON-Unzip. P-read generation in FALCON is skipped, which is an expensive step. We re-worked read tracking stages which reduced runtimes. Roughly speaking, on a cluster, it takes two to four days for a human genome to run through HiFi FALCON-Unzip.
+
+> What type of accuracy can I expect?
+
+On the human datasets we've tested the primary contigs and haplotigs have a Phred scaled QV of 50.
+
+The phasing accuracy of the haplotigs, for human, is > 99.9%.
