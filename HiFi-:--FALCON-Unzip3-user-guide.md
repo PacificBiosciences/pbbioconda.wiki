@@ -73,3 +73,7 @@ Not currently. It's difficult to mix CLR and HiFi data because they have differe
 > Why are both FASTA and FASTQ required?
 
 Falcon uses FASTA and Falcon-Unzip uses FASTQ for polishing. It's important that the FASTA and FASTQ files contain the same reads.
+
+> How long does HiFi FALCON-Unzip take?
+
+HiFi FALCON-Unzip is faster than traditional FALCON-Unzip. P-read generation in FALCON is skipped, which is an expensive step. We re-worked read tracking stages which reduced runtimes. Roughly speaking, on a cluster, it takes two to four days for a human genome to run through HiFi FALCON-Unzip.
