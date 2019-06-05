@@ -32,6 +32,8 @@ cat {movie}.fastq > {falcon_unzip_input}.fastq
  input_fofn = CCS.fasta.fofn
 ```
 
+A fofn is a text file with a list of files. FALCON supports multiple input FASTA files.
+
 ***
 
 **4.** Edit the FALCON-Unzip config (`fc_unzip.cfg`) in the main assembly directory. 
