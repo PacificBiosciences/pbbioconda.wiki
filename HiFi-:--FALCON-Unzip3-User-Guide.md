@@ -60,9 +60,9 @@ We recommend 2-4 CPUs for `[job.defaults]`
 * Setup the high resources sections (for mapping/sorting):
 ```
 [job.high]
-njobs=100
-NPROC=24
-MB=22000
+njobs={njobs}
+NPROC={cpu}
+MB={mb}
 ```
 
 This section controls a few stages, like read mapping, and assembly that require a lot of resources. 
