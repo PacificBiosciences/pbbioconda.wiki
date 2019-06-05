@@ -9,18 +9,18 @@ This guide outlines the steps for running FALCON-Unzip3 for HiFi data. It assume
 
 Brackets `{}` denote variables. For example, `{movie}` means multiple movies.
 
-1. Extract HiFi reads from PacBio BAMs:
+**1.** Extract HiFi reads from PacBio BAMs:
 ```
 samtools fasta {movie}.bam > {movie}.fasta
 samtools fastq {movie}.bam > {movie}.fastq
 ``` 
 
-2. Generate a single fastq file:
+**2.** Generate a single fastq file:
 ```
 cat {movie}.fastq > {falcon_unzip_input}.fastq
 ```
 
-3. Edit and run the FALCON config, be sure `input_type = preads` and include the FASTA fofn. For additional details see [FALCON/FALCON-Unzip documentation](https://github.com/PacificBiosciences/pb-assembly). 
+**3.** Edit and run the FALCON config, be sure `input_type = preads` and include the FASTA fofn. For additional details see [FALCON/FALCON-Unzip documentation](https://github.com/PacificBiosciences/pb-assembly). 
 ```
  [General]
  input_type = preads
@@ -29,7 +29,7 @@ cat {movie}.fastq > {falcon_unzip_input}.fastq
 
 ***
 
-3. Edit the FALCON-Unzip config (`fc_unzip.cfg`) in the main assembly directory. 
+**4.** Edit the FALCON-Unzip config (`fc_unzip.cfg`) in the main assembly directory. 
 
 **New sections in HiFi FALCON-Unzip config:** 
 
