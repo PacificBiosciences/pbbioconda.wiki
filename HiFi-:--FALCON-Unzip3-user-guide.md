@@ -1,7 +1,9 @@
 This guide outlines the steps for running FALCON-Unzip3 for HiFi data. It assumes that FALCON-unzip3 was installed via pbBioConda and that FALCON has already been run on the input data. There have been substantive changes to FALCON-Unzip that warrant this wiki. For example, the polishing stage has been completely rewritten to use RACON, decreasing runtimes and increasing accuracy base accuracy. 
 
-Warning: This is an unofficial developer guide meant to cover the basics until a formal document is written. If you find bugs/problems/concerns please raise them via [GitHub issues](https://github.com/PacificBiosciences/pbbioconda/issues).
+**Warning:** This is an unofficial developer guide meant to cover the basics until a formal document is written. If you find bugs/problems/concerns please raise them via [GitHub issues](https://github.com/PacificBiosciences/pbbioconda/issues).
 
+
+***
 
 ## TL;DR - Quick Run
 
