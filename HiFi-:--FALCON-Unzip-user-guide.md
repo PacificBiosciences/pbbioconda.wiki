@@ -13,12 +13,12 @@ samtools fasta {movie}.bam > {movie}.fasta
 samtools fastq {movie}.bam > {movie}.fastq
 ``` 
 
-2. Generate a single fastq file.
+2. Generate a single fastq file:
 ```
 cat {movie}.fastq > {falcon_unzip_input}.fastq
 ```
 
-3. Run FALCON with the HiFi fasta input in the general section. See other [documentation](https://github.com/PacificBiosciences/pb-assembly) for details. 
+3. Run FALCON with the HiFi fasta input in the general section. For additional details see [FALCON/FALCON-Unzip documentation](https://github.com/PacificBiosciences/pb-assembly). 
 ```
  [General]
  input_type = preads
