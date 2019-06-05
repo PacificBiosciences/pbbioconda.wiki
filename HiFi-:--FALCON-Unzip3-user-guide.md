@@ -80,6 +80,4 @@ HiFi FALCON-Unzip is faster than traditional FALCON-Unzip. P-read generation in 
 
 > What type of accuracy can I expect?
 
-On the human datasets we've tested the primary contigs and haplotigs have a Phred scaled QV of 50.
-
-The phasing accuracy of the haplotigs, for human, is > 99.9%.
+On the human datasets we've tested the primary contigs and haplotigs have a Phred scaled QV of 50. The phasing accuracy of the haplotigs, for human, is > 99.9%.
