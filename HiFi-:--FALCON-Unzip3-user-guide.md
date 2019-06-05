@@ -27,17 +27,19 @@ cat {movie}.fastq > {falcon_unzip_input}.fastq
  input_fofn = CCS.fasta.fofn
 ```
 
+***
+
 3. Edit the FALCON-Unzip config (`fc_unzip.cfg`) in the main assembly directory. 
 
-New sections: 
+**New sections in HiFi FALCON-Unzip config:** 
 
-1. In the `[Unzip]` block specify the path to you 
+A. In the `[Unzip]` block specify the path to you 
 ```
 [Unzip]
 fastq=../example/m00001_00001_00001.fastq
 ```
 
-2. We are in the process of deprecating/simplifying some of the job sections for HiFi FALCON-Unzip. All of the FALCON-Unzip job steps will remain for backward compatibility. However, if you're working on HiFi pay attention to `[job.defaults]` and `[job.high]` these two sections configure the majority of resource requests.
+B. We are in the process of deprecating/simplifying some of the job sections for HiFi FALCON-Unzip. All of the FALCON-Unzip job steps will remain for backward compatibility. However, if you're working on HiFi pay attention to `[job.defaults]` and `[job.high]` these two sections configure the majority of resource requests.
 
 * Setup job defaults (for polishing and other jobs ):
 ```
@@ -59,6 +61,8 @@ MB=22000
 ```
 
 This section controls a few stages, like read mapping, and assembly that require a lot of resources. 
+
+***
 
 ## Common questions 
 
