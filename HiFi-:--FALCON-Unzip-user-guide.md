@@ -18,11 +18,9 @@ Brackets {} denote variables. For example, {movie} means multiple movies.
 
 3. Run FALCON with the HiFi fasta input in the general section. See other [documentation](https://github.com/PacificBiosciences/pb-assembly) for details. 
 
-`[General]`
-
-`input_type = preads`
-
-`input_fofn = CCS.fasta.fofn`
+    [General]
+    input_type = preads
+    input_fofn = CCS.fasta.fofn
 
 3. Setup FALCON-unzip `fc_unzip.cfg`
 
