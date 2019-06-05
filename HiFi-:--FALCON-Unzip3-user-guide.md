@@ -5,7 +5,7 @@ This guide outlines the steps for running FALCON-Unzip3 for HiFi data. It assume
 
 ***
 
-## TL;DR - Quick Run
+## Quick Run - TL;DR
 
 Brackets `{}` denote variables. For example, `{movie}` means multiple movies.
 
