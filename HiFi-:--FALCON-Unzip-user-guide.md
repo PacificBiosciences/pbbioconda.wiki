@@ -5,7 +5,7 @@ Warning: This is an unofficial developer guide meant to cover the basics until a
 
 ## TL;DR
 
-Brackets {} denote variables. For example, {movie} means multiple movies.
+Brackets `{}` denote variables. For example, `{movie}` means multiple movies.
 
 1. Extract HiFi reads from PacBio BAMs:
 ```
