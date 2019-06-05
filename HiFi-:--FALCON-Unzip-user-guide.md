@@ -8,11 +8,11 @@ Warning: This is an unofficial developer guide meant to cover the basics until a
 Brackets {} denote variables. For example, {movie} means multiple movies.
 
 1. Extract HiFi reads from PacBio BAMs:
+```
+samtools fasta {movie}.bam > {movie}.fasta
+samtools fastq {movie}.bam > {movie}.fastq
+``` 
 
-`samtools fasta {movie}.bam > {movie}.fasta`
-
-`samtools fastq {movie}.bam > {movie}.fastq`
- 
 2. Generate a single fastq file.
 `cat {movie}.fastq > {falcon_unzip_input}.fastq`
 
