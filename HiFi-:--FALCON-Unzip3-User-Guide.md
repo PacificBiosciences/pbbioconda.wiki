@@ -69,6 +69,12 @@ MB={mb}
 
 This section controls a few stages, like read mapping, and assembly that require a lot of resources. 
 
+**5.** run.
+
+```
+fc_unzip --target="ccs" unzip.cfg
+``` 
+
 ***
 
 ## Common questions 
