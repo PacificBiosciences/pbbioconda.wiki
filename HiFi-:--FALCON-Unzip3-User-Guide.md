@@ -23,6 +23,7 @@ samtools fastq {movie}.bam > {movie}.fastq
 **2.** Generate a single fastq file:
 ```
 cat {movie}.fastq > {falcon_unzip_input}.fastq
+samtools fqidx {falcon_unzip_input}.fastq
 ```
 
 **3.** Edit and run the FALCON config, be sure `input_type = preads` and include the FASTA fofn. For additional details see [FALCON/FALCON-Unzip documentation](https://github.com/PacificBiosciences/pb-assembly). 
