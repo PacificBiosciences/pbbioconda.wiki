@@ -20,7 +20,7 @@ samtools fasta {movie}.bam > {movie}.fasta
 samtools fastq {movie}.bam > {movie}.fastq
 ``` 
 
-**2.** Generate a single fastq file:
+**2.** Generate and index a single fastq file:
 ```
 cat {movie}.fastq > {falcon_unzip_input}.fastq
 samtools fqidx {falcon_unzip_input}.fastq
