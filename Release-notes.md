@@ -22,6 +22,12 @@
 * et al.
 
 ## Packages
+
+### pb-falcon `0.3.4`
+* `falcon_unzip`
+  * New resource request configuration.
+  * Bug fix for filtered CCS reads not in DAZZ_DB that crash the phasing task.  
+
 ### pb-falcon `0.3.3`
 * `falcon_unzip`
   * Import bug-fixes for the `ccs` assembly target
