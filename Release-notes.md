@@ -26,7 +26,10 @@
 ### pb-falcon `0.3.4`
 * `falcon_unzip`
   * New resource request configuration.
-  * Bug fix for filtered CCS reads not in DAZZ_DB that crash the phasing task.  
+  * Bug fix for filtered CCS reads not in DAZZ_DB that crash the phasing task.
+* `falcon_kit`
+  * Improved `ovlp_filter`, plus some bug-fixes.
+  * Added zmw subsampling.
 
 ### pb-falcon `0.3.3`
 * `falcon_unzip`
