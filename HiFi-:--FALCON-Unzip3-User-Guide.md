@@ -67,6 +67,7 @@ njobs={njobs}
 NPROC={cpu}
 MB={mb}
 ```
+This section controls a few stages, like read mapping, and assembly that require a lot of resources. 
 
 * Setup the high memory sections (for single CPU jobs that require a lot of ram):
 ```
@@ -76,7 +77,7 @@ NPROC={cpu}
 MB={mb}
 ```
 
-This section controls a few stages, like read mapping, and assembly that require a lot of resources. 
+This section controls the haplotig assembly stage.
 
 **5.** run.
 
