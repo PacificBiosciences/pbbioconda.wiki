@@ -68,6 +68,14 @@ NPROC={cpu}
 MB={mb}
 ```
 
+* Setup the high memory sections (for single CPU jobs that require a lot of ram):
+```
+[job.highmem]
+njobs={njobs}
+NPROC={cpu}
+MB={mb}
+```
+
 This section controls a few stages, like read mapping, and assembly that require a lot of resources. 
 
 **5.** run.
