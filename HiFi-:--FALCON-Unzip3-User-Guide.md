@@ -14,10 +14,10 @@ For reference, here are two papers that discuss the advantages of HiFi assembly,
 
 Brackets `{}` denote variables. For example, `{movie}` means multiple movies.
 
-**1.** Extract HiFi reads from PacBio BAMs:
+**1.** Obtain Q20 HiFi reads from CCS Analysis:
 ```
-samtools fasta {movie}.bam > {movie}.fasta
-samtools fastq {movie}.bam > {movie}.fastq
+{movie}.Q20.fasta
+{movie}.Q20.fastq
 ``` 
 
 **2.** Generate and index a single fastq file:
