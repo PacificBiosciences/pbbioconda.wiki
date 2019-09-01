@@ -23,6 +23,12 @@
 
 ## Packages
 
+### pb-falcon `0.3.?`
+* `falcon_kit`
+  * Use `PYTHONHASHSEED` for deterministic/reproducible dict-order.
+  * Fix problem with gzip: https://github.com/PacificBiosciences/pbbioconda/issues/176
+  * Use `.fasta` instead of `.fa` for all FASTA files. (`falcon_unzip` is also modified, for backwards compatibility.)
+
 ### pb-falcon `0.3.4`
 * `falcon_unzip`
   * New resource request configuration.
