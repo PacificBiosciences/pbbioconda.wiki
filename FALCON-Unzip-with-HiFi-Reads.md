@@ -68,7 +68,7 @@ cat {movie}.fastq > {falcon_unzip_input}.fastq
 samtools fqidx {falcon_unzip_input}.fastq
 ```
 
-**3.** Edit the FALCON-Unzip config, here is an example using HiFi: [fc_unzip_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_unzip_HiFi.cfg)
+**3.** Edit the FALCON-Unzip config, here is an example for HiFi: [fc_unzip_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_unzip_HiFi.cfg)
 
 **New sections in HiFi FALCON-Unzip config:** 
 
