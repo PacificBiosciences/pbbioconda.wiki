@@ -10,11 +10,44 @@ If you find bugs/problems/concerns please raise them via [GitHub issues](https:/
 
 ***
 
-## Quick Run - TL;DR
+## Run FALCON with HiFi
+
+**1.** Obtain Q20 HiFi reads from CCS Analysis and create fofn (only FASTA is needed for FALCON):
+```
+/path/to/my/{movie1}.Q20.fasta
+/path/to/my/{movie2}.Q20.fasta
+```
+
+**2.** Edit and run the FALCON config, here is an example that uses HiFi: [fc_run_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_run_HiFi.cfg)
+
+Be sure `input_type = preads` and include the FASTA fofn.
+```
+ [General]
+ input_type = preads
+ input_fofn = CCS.fasta.fofn
+```
+
+The newly exposed parameters for HiFi are `--ignore-indels` and `--min-idt`` that allow higher stringency in read overlap:
+```
+# Parameters relevant to HiFi/CCS assembly.
+length_cutoff_pr = 10000
+ovlp_daligner_option = -k24 -h1024 -e.99 -l1000 -s100
+ovlp_HPCdaligner_option = -v -B128 -M24    
+ovlp_DBsplit_option = -s200
+overlap_filtering_setting = --max-diff 400 --max-cov 400 --min-cov 2 --n-core 24 --min-idt 99.9 --ignore-indels
+```
+With HiFi data you should always include `--ignore-indels`. There is some tuning of `--min-idt` and `-e` in the `ovlp_daligner_option`. In general, with an inbred genome where you don't plan to unzip, we suggest `-e.99` and `--min-idt 99.9`. For a highly heterozygous genome that you plan to unzip, try `-e.96` and `--min-idt 98`. For human we use `-e.98` and `--min-idt 98`.
+
+
+
+
+
+
+## Run FALCON-Unzip3
 
 Brackets `{}` denote variables. For example, `{movie}` means multiple movies.
 
-**1.** Obtain Q20 HiFi reads from CCS Analysis:
+**1.** Obtain Q20 HiFi reads from CCS Analysis (both fasta and fastq are needed for FALCON-Unzip):
 ```
 {movie}.Q20.fasta
 {movie}.Q20.fastq
