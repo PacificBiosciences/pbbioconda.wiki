@@ -2,8 +2,8 @@ This guide outlines the steps for running FALCON and FALCON-Unzip with HiFi data
 
 For reference, here are two papers that discuss the advantages of HiFi assembly, for human:
 
-* [Highly-accurate long-read sequencing improves variant detection and assembly of a human genome](https://www.biorxiv.org/content/10.1101/519025v1)
-* [Improved assembly and variant detection of a haploid human genome using single-molecule, high-fidelity long reads](https://www.biorxiv.org/content/10.1101/635037v1)
+* [Highly-accurate long-read sequencing improves variant detection and assembly of a human genome](https://www.biorxiv.org/content/10.1101/519025v2)
+* [Improved assembly and variant detection of a haploid human genome using single-molecule, high-fidelity long reads](https://www.biorxiv.org/content/10.1101/635037v3)
 
 If you find bugs/problems/concerns please raise them via [GitHub issues](https://github.com/PacificBiosciences/pbbioconda/issues).
 
@@ -27,7 +27,7 @@ Be sure `input_type = preads` and include the FASTA fofn.
  input_fofn = CCS.fasta.fofn
 ```
 
-The newly exposed parameters for HiFi are `--ignore-indels` and `--min-idt`` that allow higher stringency in read overlap:
+The newly exposed parameters for HiFi are `--ignore-indels` and `--min-idt` that allow higher stringency in read overlap:
 ```
 # Parameters relevant to HiFi/CCS assembly.
 length_cutoff_pr = 10000
