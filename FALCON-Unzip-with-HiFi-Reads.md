@@ -68,25 +68,14 @@ cat {movie}.fastq > {falcon_unzip_input}.fastq
 samtools fqidx {falcon_unzip_input}.fastq
 ```
 
-**3.** Edit and run the FALCON config, be sure `input_type = preads` and include the FASTA fofn. For additional details see [FALCON/FALCON-Unzip documentation](https://github.com/PacificBiosciences/pb-assembly). 
-```
- [General]
- input_type = preads
- input_fofn = CCS.fasta.fofn
-```
-
-A fofn is a text file with a list of files. FALCON supports multiple input FASTA files.
-
-***
-
-**4.** Edit the FALCON-Unzip config (`fc_unzip.cfg`) in the main assembly directory. 
+**3.** Edit the FALCON-Unzip config, here is an example using HiFi: [fc_unzip_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_unzip_HiFi.cfg)
 
 **New sections in HiFi FALCON-Unzip config:** 
 
-A. In the `[Unzip]` block specify the path to you 
+A. In the `[Unzip]` section of the config file specify the path to your single fastq file made in the previous step.
 ```
 [Unzip]
-fastq=../example/m00001_00001_00001.fastq
+fastq=../path/to/my/{falcon_unzip_input}.fastq
 ```
 
 B. We are in the process of deprecating/simplifying some of the job sections for HiFi FALCON-Unzip. All of the FALCON-Unzip job steps will remain for backward compatibility. However, if you're working on HiFi pay attention to `[job.defaults]` and `[job.high]` these two sections configure the majority of resource requests.
