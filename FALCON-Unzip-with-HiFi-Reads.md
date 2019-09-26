@@ -14,11 +14,12 @@ If you find bugs/problems/concerns please raise them via [GitHub issues](https:/
 
 **1.** Obtain Q20 HiFi reads from CCS Analysis and create fofn (only FASTA is needed for FALCON):
 ```
+$ cat CCS.fasta.fofn
 /path/to/my/{movie1}.Q20.fasta
 /path/to/my/{movie2}.Q20.fasta
 ```
 
-**2.** Edit and run the FALCON config, here is an example that uses HiFi: [fc_run_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_run_HiFi.cfg)
+**2.** Edit the FALCON config, here is an example for HiFi: [fc_run_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_run_HiFi.cfg)
 
 Be sure `input_type = preads` and include the FASTA fofn.
 ```
@@ -36,12 +37,20 @@ ovlp_HPCdaligner_option = -v -B128 -M24
 ovlp_DBsplit_option = -s200
 overlap_filtering_setting = --max-diff 400 --max-cov 400 --min-cov 2 --n-core 24 --min-idt 99.9 --ignore-indels
 ```
-With HiFi data you should always include `--ignore-indels`. There is some tuning of `--min-idt` and `-e` in the `ovlp_daligner_option`. In general, with an inbred genome where you don't plan to unzip, we suggest `-e.99` and `--min-idt 99.9`. For a highly heterozygous genome that you plan to unzip, try `-e.96` and `--min-idt 98`. For human we use `-e.98` and `--min-idt 98`.
+With HiFi data you should always include `--ignore-indels`. There is some tuning of `--min-idt` and `-e` in the `ovlp_daligner_option` section. In general, with an inbred genome where you don't plan to unzip, we suggest `-e.99` and `--min-idt 99.9` up to `--min-idt 99.99`. For a highly heterozygous genome that you plan to unzip, try `-e.96` and `--min-idt 96`. For human we use `-e.98` and `--min-idt 98`.
 
 
+**3.** Run FALCON
+```
+fc_run.py fc_run.cfg
+```
 
-
-
+**4.** If you do not plan to unzip, we recommend mapping fastq of HiFi reads with [pbmm2](https://github.com/PacificBiosciences/pbmm2/) and polishing with [racon](https://github.com/isovic/racon).
+```
+pbmm2 align --preset CCS --sort {ref.fasta} {reads.fastq} {aln.bam}
+samtools view -F 1796 -Q 20 {aln.bam} > {aln.sam}
+racon {reads.fastq} {aln.sam} {ref.fasta} > {polished.ref.fasta}
+```
 
 ## Run FALCON-Unzip3
 
