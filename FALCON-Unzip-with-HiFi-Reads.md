@@ -1,4 +1,4 @@
-This guide outlines the steps for running FALCON and FALCON-Unzip with HiFi data. There have been substantive changes to the code base that warrant this wiki. For example, new parameters have been exposed in FALCON and the polishing stage in FALCON-Unzip has been completely rewritten to use RACON, decreasing runtimes and increasing base accuracy. 
+This guide outlines the steps for running FALCON and FALCON-Unzip with HiFi data. There have been substantive changes to the code base that warrant this wiki. For example, new parameters have been exposed in FALCON and the polishing stage in FALCON-Unzip has been completely rewritten to use RACON, decreasing runtimes and increasing base accuracy.
 
 For reference, here are two papers that discuss the advantages of HiFi assembly, for human:
 
@@ -9,6 +9,13 @@ If you find bugs/problems/concerns please raise them via [GitHub issues](https:/
 
 
 ***
+
+## Install FALCON and FALCON-Unzip from pbbioconda
+
+Please follow instructions on our readthedocs [page](https://github.com/PacificBiosciences/pb-assembly#availability).
+
+More details about [configuration](https://github.com/PacificBiosciences/pb-assembly#configuration).
+
 
 ## Run FALCON with HiFi
 
