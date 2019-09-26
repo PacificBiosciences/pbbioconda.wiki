@@ -75,7 +75,7 @@ samtools fqidx {falcon_unzip_input}.fastq
 A. In the `[Unzip]` section of the config file specify the path to your single fastq file made in the previous step.
 ```
 [Unzip]
-fastq=../path/to/my/{falcon_unzip_input}.fastq
+fastq=/path/to/my/{falcon_unzip_input}.fastq
 ```
 
 B. We are in the process of deprecating/simplifying some of the job sections for HiFi FALCON-Unzip. All of the FALCON-Unzip job steps will remain for backward compatibility. However, if you're working on HiFi pay attention to `[job.defaults]` and `[job.high]` these two sections configure the majority of resource requests.
@@ -91,16 +91,16 @@ njobs={njobs}
 We recommend 2-4 CPUs for `[job.defaults]`
 
 
-* Setup the high resources sections (for mapping/sorting):
+* Setup the high resources sections (for mapping/sorting). This section controls a few stages, like read mapping, and assembly that require a lot of resources:
+
 ```
 [job.high]
 njobs={njobs}
 NPROC={cpu}
 MB={mb}
 ```
-This section controls a few stages, like read mapping, and assembly that require a lot of resources. 
 
-* Setup the high memory sections (for single CPU jobs that require a lot of ram):
+* Setup the high memory sections (for single CPU jobs that require a lot of ram). This section controls the haplotig assembly stage:
 ```
 [job.highmem]
 njobs={njobs}
@@ -108,21 +108,19 @@ NPROC={cpu}
 MB={mb}
 ```
 
-This section controls the haplotig assembly stage.
-
 **5.** run.
 
 ```
-fc_unzip --target="ccs" unzip.cfg
+fc_unzip.py --target="ccs" fc_unzip.cfg
 ``` 
 
 ***
 
 ## Common questions 
 
-> Can I mix long read and HiFi data? 
+> Can I mix Long Read and HiFi data? 
 
-Not currently. It's difficult to mix long read and HiFi data because they have different error profiles and read lengths.  
+Not currently. It's difficult to mix Long Read and HiFi data because they have different error profiles and read lengths.  
 
 > Why are both FASTA and FASTQ required?
 
@@ -130,11 +128,11 @@ FALCON uses FASTA and FALCON-Unzip3 uses FASTQ for polishing. It's important tha
 
 > How long does FALCON-Unzip3 take to run with HiFi data?
 
-HiFi FALCON-Unzip3 is faster than traditional FALCON-Unzip. P-read generation in FALCON is skipped, which is an expensive step. We re-worked read tracking stages which reduced runtimes. Roughly speaking, on a cluster, it takes two to four days for a human genome to run through HiFi FALCON-Unzip3.
+FALCON assembly with HiFi data takes about half as many CPU hours as Long Reads for a human genome. P-read generation in FALCON is skipped, which is the most expensive step. We re-worked read tracking stages in FALCON-Unzip3 which also reduces runtimes.
 
 > What type of accuracy can I expect?
 
-On human datasets, we've measure basepair accuracy in 100kb windows by mapping contigs to a curated reference. We find that primary contigs and haplotigs have a median accuracy of 49-51 (Phred0scaled QV) where QV50 is 1 error per 100kb. The phasing accuracy of the haplotigs for human, is > 99.9%.
+On human datasets (HG002), we've compared basepair accuracy for Long Read and HiFi assemblies and estimate about 3.5X fewer errors in HiFi assemblies. When we measure basepair accuracy is 100kb windows by mapping contigs to a curated reference, we find that HiFi primary contigs and haplotigs have a median accuracy of 49-51 (Phred-scaled QV) where QV50 is 1 error per 100kb. The phasing accuracy of unzipped HiFi haplotigs for human, is > 99.9%.
 
 DISCLAIMER
 THIS WEBSITE AND CONTENT AND ALL SITE-RELATED SERVICES, INCLUDING ANY DATA, ARE PROVIDED "AS IS," WITH ALL FAULTS, WITH NO REPRESENTATIONS OR WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, SATISFACTORY QUALITY, NON-INFRINGEMENT OR FITNESS FOR A PARTICULAR PURPOSE. YOU ASSUME TOTAL RESPONSIBILITY AND RISK FOR YOUR USE OF THIS SITE, ALL SITE-RELATED SERVICES, AND ANY THIRD PARTY WEBSITES OR APPLICATIONS. NO ORAL OR WRITTEN INFORMATION OR ADVICE SHALL CREATE A WARRANTY OF ANY KIND. ANY REFERENCES TO SPECIFIC PRODUCTS OR SERVICES ON THE WEBSITES DO NOT CONSTITUTE OR IMPLY A RECOMMENDATION OR ENDORSEMENT BY PACIFIC BIOSCIENCES.
