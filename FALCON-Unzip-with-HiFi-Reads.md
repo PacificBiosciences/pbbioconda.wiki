@@ -115,7 +115,7 @@ NPROC={cpu}
 MB={mb}
 ```
 
-**5.** run.
+**4.** run FALCON-Unzip.
 
 ```
 fc_unzip.py --target="ccs" fc_unzip.cfg
