@@ -1,11 +1,11 @@
-This guide outlines the steps for running FALCON-Unzip3 for HiFi data. It assumes that FALCON-unzip3 was installed via pbBioConda and that FALCON has already been run on the input data. There have been substantive changes to FALCON-Unzip that warrant this wiki. For example, the polishing stage has been completely rewritten to use RACON, decreasing runtimes and increasing base accuracy. 
+This guide outlines the steps for running FALCON and FALCON-Unzip with HiFi data. There have been substantive changes to the code base that warrant this wiki. For example, new parameters have been exposed in FALCON and the polishing stage in FALCON-Unzip has been completely rewritten to use RACON, decreasing runtimes and increasing base accuracy. 
 
 For reference, here are two papers that discuss the advantages of HiFi assembly, for human:
 
 * [Highly-accurate long-read sequencing improves variant detection and assembly of a human genome](https://www.biorxiv.org/content/10.1101/519025v1)
 * [Improved assembly and variant detection of a haploid human genome using single-molecule, high-fidelity long reads](https://www.biorxiv.org/content/10.1101/635037v1)
 
-**Warning:** This is an unofficial developer guide meant to cover the basics until a formal document is written. If you find bugs/problems/concerns please raise them via [GitHub issues](https://github.com/PacificBiosciences/pbbioconda/issues).
+If you find bugs/problems/concerns please raise them via [GitHub issues](https://github.com/PacificBiosciences/pbbioconda/issues).
 
 
 ***
@@ -89,18 +89,18 @@ fc_unzip --target="ccs" unzip.cfg
 
 ## Common questions 
 
-> Can I mix CLR and CCS/HiFi data? 
+> Can I mix long read and HiFi data? 
 
-Not currently. It's difficult to mix CLR and HiFi data because they have different error profiles and read lengths.  
+Not currently. It's difficult to mix long read and HiFi data because they have different error profiles and read lengths.  
 
 > Why are both FASTA and FASTQ required?
 
-Falcon uses FASTA and Falcon-Unzip uses FASTQ for polishing. It's important that the FASTA and FASTQ files contain the same reads.
+FALCON uses FASTA and FALCON-Unzip3 uses FASTQ for polishing. It's important that the FASTA and FASTQ files contain the same reads.
 
-> How long does HiFi FALCON-Unzip take?
+> How long does FALCON-Unzip3 take to run with HiFi data?
 
-HiFi FALCON-Unzip is faster than traditional FALCON-Unzip. P-read generation in FALCON is skipped, which is an expensive step. We re-worked read tracking stages which reduced runtimes. Roughly speaking, on a cluster, it takes two to four days for a human genome to run through HiFi FALCON-Unzip.
+HiFi FALCON-Unzip3 is faster than traditional FALCON-Unzip. P-read generation in FALCON is skipped, which is an expensive step. We re-worked read tracking stages which reduced runtimes. Roughly speaking, on a cluster, it takes two to four days for a human genome to run through HiFi FALCON-Unzip3.
 
 > What type of accuracy can I expect?
 
-On the human datasets we've tested the primary contigs and haplotigs have a Phred scaled QV of 50. The phasing accuracy of the haplotigs, for human, is > 99.9%.
+On human datasets, we've measure basepair accuracy in 100kb windows by mapping contigs to a curated reference. We find that primary contigs and haplotigs have a median accuracy of 49-51 (Phred0scaled QV) where QV50 is 1 error per 100kb. The phasing accuracy of the haplotigs for human, is > 99.9%.
