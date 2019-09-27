@@ -65,13 +65,17 @@ Brackets `{}` denote variables. For example, `{movie}` means multiple movies.
 
 **1.** Obtain Q20 HiFi reads from CCS Analysis (both fasta and fastq are needed for FALCON-Unzip):
 ```
-{movie}.Q20.fasta
-{movie}.Q20.fastq
+{movie1}.Q20.fasta
+{movie2}.Q20.fasta
+...
+{movie1}.Q20.fastq
+{movie2}.Q20.fasta
+...
 ``` 
 
 **2.** Generate and index a single fastq file:
 ```
-cat {movie}.fastq > {falcon_unzip_input}.fastq
+cat {movie1}.fastq {movie2}.fastq ... > {falcon_unzip_input}.fastq
 samtools fqidx {falcon_unzip_input}.fastq
 ```
 
