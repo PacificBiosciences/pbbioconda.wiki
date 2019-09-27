@@ -61,8 +61,6 @@ racon -u -t {N} {reads.fastq} {aln.sam} {ref.fasta} > {polished.ref.fasta}
 
 ## Run FALCON-Unzip3
 
-Brackets `{}` denote variables. For example, `{movie}` means multiple movies.
-
 **1.** Obtain Q20 HiFi reads from CCS Analysis (both fasta and fastq are needed for FALCON-Unzip):
 ```
 {movie1}.Q20.fasta
