@@ -54,7 +54,7 @@ fc_run.py fc_run.cfg
 
 **4.** If you do not plan to unzip, we recommend mapping fastq of HiFi reads with [pbmm2](https://github.com/PacificBiosciences/pbmm2/) and polishing with [racon](https://github.com/isovic/racon).
 ```
-pbmm2 align --preset CCS --sort -j {N} -J {N} {ref.fasta} {reads.fastq} {aln.bam}
+pbmm2 align --preset CCS --sort -j {N} {ref.fasta} {reads.fastq} {aln.bam}
 samtools view -F 1796 -Q 20 {aln.bam} > {aln.sam}
 racon -u -t {N} {reads.fastq} {aln.sam} {ref.fasta} > {polished.ref.fasta}
 ```
