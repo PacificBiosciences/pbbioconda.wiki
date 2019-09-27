@@ -98,7 +98,7 @@ njobs={njobs}
 We recommend 2-4 CPUs for `[job.defaults]`
 
 
-* Setup the high resources sections (for mapping/sorting). This section controls a few stages, like read mapping, and assembly that require a lot of resources:
+* Setup the high compute sections (for mapping/sorting). This section controls a few stages, like read mapping, and assembly that require a lot of processors:
 
 ```
 [job.high]
