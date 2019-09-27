@@ -1,6 +1,6 @@
 This guide outlines the steps for running FALCON and FALCON-Unzip with HiFi data. There have been substantive changes to the code base that warrant this wiki. For example, new parameters have been exposed in FALCON and the polishing stage in FALCON-Unzip has been completely rewritten to use RACON, decreasing runtimes and increasing base accuracy.
 
-For reference, here are two papers that discuss the advantages of HiFi assembly, for human:
+For reference, here are two papers that discuss the advantages of HiFi assembly for human:
 
 * [Highly-accurate long-read sequencing improves variant detection and assembly of a human genome](https://www.biorxiv.org/content/10.1101/519025v2)
 * [Improved assembly and variant detection of a haploid human genome using single-molecule, high-fidelity long reads](https://www.biorxiv.org/content/10.1101/635037v3)
@@ -17,7 +17,7 @@ Please follow instructions on our readthedocs [page](https://github.com/PacificB
 More details about [configuration](https://github.com/PacificBiosciences/pb-assembly#configuration).
 
 
-## Run FALCON with HiFi
+## Run FALCON with HiFi Data
 
 **1.** Obtain Q20 HiFi reads from CCS Analysis and create fofn (only FASTA is needed for FALCON):
 ```
@@ -26,7 +26,7 @@ $ cat CCS.fasta.fofn
 /path/to/my/{movie2}.Q20.fasta
 ```
 
-**2.** Edit the FALCON config, here is an example for HiFi: [fc_run_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_run_HiFi.cfg)
+**2.** Edit the FALCON config; here is an example for HiFi data: [fc_run_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_run_HiFi.cfg)
 
 Be sure `input_type = preads` and include the FASTA fofn.
 ```
@@ -35,7 +35,7 @@ Be sure `input_type = preads` and include the FASTA fofn.
  input_fofn = CCS.fasta.fofn
 ```
 
-The newly exposed parameters for HiFi are `--ignore-indels` and `--min-idt` that allow higher stringency in read overlap:
+The newly exposed parameters for HiFi assembly are `--ignore-indels` and `--min-idt` that allow higher stringency in read overlap:
 ```
 # Parameters relevant to HiFi/CCS assembly.
 length_cutoff_pr = 10000
@@ -77,7 +77,7 @@ samtools fqidx {falcon_unzip_input}.fastq
 
 **3.** Edit the FALCON-Unzip config, here is an example for HiFi: [fc_unzip_HiFi.cfg](https://github.com/PacificBiosciences/pb-assembly/blob/master/cfgs/fc_unzip_HiFi.cfg)
 
-**New sections in HiFi FALCON-Unzip config:** 
+**New sections in FALCON-Unzip config for HiFi data:** 
 
 A. In the `[Unzip]` section of the config file specify the path to your single fastq file made in the previous step.
 ```
@@ -85,7 +85,7 @@ A. In the `[Unzip]` section of the config file specify the path to your single f
 fastq=/path/to/my/{falcon_unzip_input}.fastq
 ```
 
-B. We are in the process of deprecating/simplifying some of the job sections for HiFi FALCON-Unzip. All of the FALCON-Unzip job steps will remain for backward compatibility. However, if you're working on HiFi pay attention to `[job.defaults]` and `[job.high]` these two sections configure the majority of resource requests.
+B. We are in the process of deprecating/simplifying some of the job sections for FALCON-Unzip with HiFi data. All of the FALCON-Unzip job steps will remain for backward compatibility. However, if you're working with HiFi data pay attention to `[job.defaults]` and `[job.high]` these two sections configure the majority of resource requests.
 
 * Setup job defaults (for polishing and other jobs ):
 ```
@@ -139,7 +139,7 @@ FALCON assembly with HiFi data takes about half as many CPU hours as Long Reads 
 
 > What type of accuracy can I expect?
 
-On human datasets (HG002), we've compared basepair accuracy for Long Read and HiFi assemblies and estimate about 3.5X fewer errors in HiFi assemblies. When we measure basepair accuracy is 100kb windows by mapping contigs to a curated reference, we find that HiFi primary contigs and haplotigs have a median accuracy of 49-51 (Phred-scaled QV) where QV50 is 1 error per 100kb. The phasing accuracy of unzipped HiFi haplotigs for human, is > 99.9%.
+On human datasets (HG002) we've compared basepair accuracy for Long Read and HiFi assemblies and estimate about 3.5-fold fewer errors in HiFi assemblies. When we measure basepair accuracy in 100 kb windows by mapping contigs to a curated reference, we find that HiFi primary contigs and haplotigs have a median accuracy of 49-51 (Phred-scaled Q) where Q50 is 1 error per 100 kb. The phasing accuracy of unzipped HiFi haplotigs for human is > 99.9%.
 
 DISCLAIMER
 THIS WEBSITE AND CONTENT AND ALL SITE-RELATED SERVICES, INCLUDING ANY DATA, ARE PROVIDED "AS IS," WITH ALL FAULTS, WITH NO REPRESENTATIONS OR WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, ANY WARRANTIES OF MERCHANTABILITY, SATISFACTORY QUALITY, NON-INFRINGEMENT OR FITNESS FOR A PARTICULAR PURPOSE. YOU ASSUME TOTAL RESPONSIBILITY AND RISK FOR YOUR USE OF THIS SITE, ALL SITE-RELATED SERVICES, AND ANY THIRD PARTY WEBSITES OR APPLICATIONS. NO ORAL OR WRITTEN INFORMATION OR ADVICE SHALL CREATE A WARRANTY OF ANY KIND. ANY REFERENCES TO SPECIFIC PRODUCTS OR SERVICES ON THE WEBSITES DO NOT CONSTITUTE OR IMPLY A RECOMMENDATION OR ENDORSEMENT BY PACIFIC BIOSCIENCES.
