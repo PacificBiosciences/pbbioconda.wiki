@@ -1,4 +1,12 @@
+(For other release notes, see the individual releases that Bioconda pulls from, e.g. https://github.com/PacificBiosciences/pb-falcon/releases )
+
+(Devs, see https://github.com/PacificBiosciences/pb-assembly/wiki/For-PB-devs )
+
 ## Meta-packages
+
+### pb-assembly `0.0.8`
+* Latest
+* Python3.7 only
 
 ### pb-assembly `0.0.6`
 * Python3.6 and Python3.7!
@@ -22,6 +30,7 @@
 * et al.
 
 ## Packages
+### pb-falcon `2.2.4`
 
 ### pb-falcon `0.3.?`
 * `falcon_kit`
