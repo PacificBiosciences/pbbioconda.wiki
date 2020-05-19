@@ -1,6 +1,6 @@
 <p align="center">Improved Phased Assembler (IPA)</p>
-<p align="center">HiFi assembler from PacBio</p>
 
+IPA is the official PacBio HiFi genome assembly software package. IPA was designed to utilize the accuracy of PacBio HiFi reads to produce high-quality phase genome assemblies. IPA is an end-to-end solution, starting with input reads and resulting in a polished assembly. IPA is fast, providing an easy to use local run mode or a distributed pipeline for a cluster.
 
 ## Quick Start
 
