@@ -1,5 +1,6 @@
 <p align="center">Improved Phased Assembler (IPA)</p>
 <p align="center">HiFi assembler from PacBio</p>
+***
 
 ## Quick Start:
 
