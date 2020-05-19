@@ -1,4 +1,4 @@
-_**HiFi assembler from PacBio**_
+<p align="center">HiFi assembler from PacBio</p>
 
 ## Quick Start:
 
