@@ -37,7 +37,7 @@ E. Haploid assembly with polishing
 `ipa local --no-phase -i {myreads.fastq}`
 
 
-### common solutions:
+### Common Solutions:
 
 A. Specify run directory and tmp directory - in case of disk space issues.
 
