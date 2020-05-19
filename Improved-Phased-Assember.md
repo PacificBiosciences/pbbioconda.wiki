@@ -2,7 +2,7 @@
 <p align="center">HiFi assembler from PacBio</p>
 
 
-## Quick Start:
+## Quick Start
 
 `install from biconda`
 
@@ -14,7 +14,7 @@
 IPA can be run locally, or distributed on a cluster. Either mode works well, but the local mode is the easiest for new users. Local mode is appropriate for genomes up to human size. Multi Gb genomes or high coverage genomes should be run with higher CPU, 64 cores, if possible. The distributed/cluster submission is for advanced users.
 
 
-## Typical Workflows:
+## Typical Workflows
 
 
 A. Diploid run with polishing
@@ -47,7 +47,7 @@ F. Diploid run with polishing in distributed mode (on cluster)
 `ipa dist -i {myreads.fastq}`
 
 
-### Common Solutions:
+### Common Solutions
 
 A. Specify run directory and tmp directory - in case of disk space issues.
 
