@@ -8,6 +8,10 @@
 `ipa local -i {myreads.fasta}`
 
 
+## IPA run modes
+
+IPA can be run locally, or distributed on a cluster. Either mode works well, but the local mode is the easiest for new users. Local mode is appropriate for genomes up to human size. Multi Gb genomes or high coverage genomes should be run with higher CPU, 64 cores, if possible. The distributed/cluster submission is for advanced users.
+
 
 ## Typical Workflows:
 
@@ -35,6 +39,11 @@ D. Fast draft assembly  (no polishing or phasing)
 E. Haploid assembly with polishing
 
 `ipa local --no-phase -i {myreads.fastq}`
+
+
+F. Diploid run with polishing in distributed mode (on cluster)
+
+`ipa dist -i {myreads.fastq}`
 
 
 ### Common Solutions:
