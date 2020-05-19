@@ -1,5 +1,4 @@
-Improved Phase Assembler
---HiFi assembler from PacBio--
+HiFi assembler from PacBio
 
 
 
