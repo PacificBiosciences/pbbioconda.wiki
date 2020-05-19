@@ -46,8 +46,7 @@ F. Diploid run with polishing in distributed mode (on cluster)
 
 `ipa dist -i {myreads.fastq}`
 
-
-### Common Solutions
+## Common Solutions
 
 A. Specify run directory and tmp directory - in case of disk space issues.
 
