@@ -5,6 +5,7 @@
 ## Quick Start:
 
 `install from biconda`
+
 `ipa local -i {myreads.fasta}`
 
 
