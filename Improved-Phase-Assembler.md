@@ -1,5 +1,9 @@
-HiFi assembler from PacBio
+_**HiFi assembler from PacBio**_
 
+## Quick Start:
+
+`install from biconda`
+`ipa local -i {myreads.fasta}`
 
 
 
