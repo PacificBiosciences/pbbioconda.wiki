@@ -1,3 +1,9 @@
+Improved Phase Assembler
+--HiFi assembler from PacBio--
+
+
+
+
 ## Typical Workflows:
 
 
