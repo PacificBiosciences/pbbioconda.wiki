@@ -46,7 +46,9 @@ F. Diploid run with polishing in distributed mode (on cluster)
 "--cluster-args" will may vary on your system, this work on an SGE cluster
 
 `mkdir RUN`
+
 `mkdir RUN/qsub_log`
+
 `ipa dist -i myreads.fastq --run-dir RUN --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
 
 
@@ -57,6 +59,16 @@ A. Specify run directory and tmp directory - in case of disk space issues.
 `ipa local --run-dir {my_outdir} --tmp-dir ${PWD} -i {myreads.fastq}`
 
 
-B. Resume run - in case of crash (always on for dist-mode)
+B. Resume run in local mode
 
 `ipa local --run-dir {myoutdir} {myreads.fastq} --resume`
+
+C. Resume run in dist mode
+
+After killing the snakemake job and removing processes on cluster you will first unlock the directory and then relaunch the run
+
+`ipa dist -i myreads.fastq --run-dir RUN --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V' --unlock`
+
+`ipa dist -i myreads.fastq --run-dir RUN --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
+
+
