@@ -17,12 +17,12 @@ IPA can be run locally, or distributed on a cluster. Either mode works well, but
 ## Typical Workflows
 
 
-A. Diploid run with polishing
+### A. Diploid run with polishing
 
 `ipa local -i {myreads.fasta}`
 
 
-B. Diploid run with polishing and multiple fastq
+### B. Diploid run with polishing and multiple fastq
 
 `ipa local -i {myreads1.fastq} -i {myreads2.fastq}`
 
