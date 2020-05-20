@@ -50,7 +50,7 @@ IPA can be run locally, or distributed on a cluster. Either mode works well, but
 
 `mkdir {myoutdir}/qsub_log`
 
-`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
+`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
 
 
 ## Common Solutions
@@ -68,8 +68,8 @@ IPA can be run locally, or distributed on a cluster. Either mode works well, but
 
 After killing the snakemake job and removing processes running on cluster, the first command unlocks the directory and the second relaunched ipa.
 
-`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V' --unlock`
+`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V" --unlock`
 
-`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
+`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
 
 
