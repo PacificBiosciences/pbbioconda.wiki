@@ -66,7 +66,7 @@ IPA can be run locally, or distributed on a cluster. Either mode works well, but
 
 ### C. Resume run in dist mode
 
-After killing the snakemake job and removing processes running on cluster, the first command unlocks the directory and the second relaunched ipa.
+After killing the snakemake job and removing processes running on cluster, the first command unlocks the directory and the second relaunches ipa.
 
 `ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V" --unlock`
 
