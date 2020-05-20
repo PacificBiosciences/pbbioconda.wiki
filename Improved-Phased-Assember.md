@@ -46,9 +46,9 @@ IPA can be run locally, or distributed on a cluster. Either mode works well, but
 
 "--cluster-args" may vary on your system, this works on an SGE cluster
 
-`mkdir RUN`
+`mkdir {myoutdir}`
 
-`mkdir RUN/qsub_log`
+`mkdir {myoutdir}/qsub_log`
 
 `ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
 
