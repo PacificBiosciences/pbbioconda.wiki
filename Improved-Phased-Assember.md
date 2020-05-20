@@ -43,8 +43,12 @@ E. Haploid assembly with polishing
 
 
 F. Diploid run with polishing in distributed mode (on cluster)
+"--cluster-args" will may vary on your system, this work on an SGE cluster
 
-`ipa dist -i {myreads.fastq}`
+`mkdir RUN`
+`mkdir RUN/qsub_log`
+`ipa dist -i myreads.fastq --run-dir RUN --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
+
 
 ## Common Solutions
 
