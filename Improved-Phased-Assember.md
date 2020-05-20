@@ -27,48 +27,49 @@ IPA can be run locally, or distributed on a cluster. Either mode works well, but
 `ipa local -i {myreads1.fastq} -i {myreads2.fastq}`
 
 
-C. "Dry run" to test environment and command, specify run directory name
+### C. "Dry run" to test environment and command, specify run directory name
 
 `ipa local --dry-run --run-dir {myoutdir} -i {myreads.fastq}`
 
 
-D. Fast draft assembly  (no polishing or phasing)
+### D. Fast draft assembly  (no polishing or phasing)
 
 `ipa local --no-polish --no-phase -i {myreads.fastq}`
 
 
-E. Haploid assembly with polishing
+### E. Haploid assembly with polishing
 
 `ipa local --no-phase -i {myreads.fastq}`
 
 
-F. Diploid run with polishing in distributed mode (on cluster)
-"--cluster-args" will may vary on your system, this work on an SGE cluster
+### F. Diploid run with polishing in distributed mode (on cluster)
+
+"--cluster-args" may vary on your system, this works on an SGE cluster
 
 `mkdir RUN`
 
 `mkdir RUN/qsub_log`
 
-`ipa dist -i myreads.fastq --run-dir RUN --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
+`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
 
 
 ## Common Solutions
 
-A. Specify run directory and tmp directory - in case of disk space issues.
+### A. Specify run directory and tmp directory - in case of disk space issues.
 
-`ipa local --run-dir {my_outdir} --tmp-dir ${PWD} -i {myreads.fastq}`
+`ipa local --run-dir {myoutdir} --tmp-dir ${PWD} -i {myreads.fastq}`
 
 
-B. Resume run in local mode
+### B. Resume run in local mode
 
 `ipa local --run-dir {myoutdir} {myreads.fastq} --resume`
 
-C. Resume run in dist mode
+### C. Resume run in dist mode
 
-After killing the snakemake job and removing processes on cluster you will first unlock the directory and then relaunch the run
+After killing the snakemake job and removing processes running on cluster, the first command unlocks the directory and the second relaunched ipa.
 
-`ipa dist -i myreads.fastq --run-dir RUN --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V' --unlock`
+`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V' --unlock`
 
-`ipa dist -i myreads.fastq --run-dir RUN --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
+`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args 'qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V'`
 
 
