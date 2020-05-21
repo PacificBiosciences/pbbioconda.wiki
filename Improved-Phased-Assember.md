@@ -6,6 +6,12 @@ IPA is the official PacBio software for HiFi genome assembly. IPA was designed t
 
 `conda install pbipa`
 
+verify your installation is correct:
+
+`ipa validate`
+
+run it!
+
 `ipa local -i {myreads.fasta}`
 
 
