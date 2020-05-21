@@ -78,4 +78,15 @@ After killing the snakemake job and removing processes running on cluster, the f
 
 `ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
 
+### D. Resume run in dist mode
 
+Some users may see the wrong samtools version in the ipa installation:
+
+`$ ipa validate
+Checking dependencies ...
+samtools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory
+...`
+
+Please update your samtools version to 1.9:
+
+`$ conda update samtools`
