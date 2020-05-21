@@ -82,7 +82,7 @@ After killing the snakemake job and removing processes running on cluster, the f
 
 Some users may see the wrong samtools version in their ipa installation:
 
-`$ ipa validate`
+`ipa validate`
 
 `Checking dependencies ...
 samtools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory
@@ -90,4 +90,4 @@ samtools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open 
 
 Please update your samtools version to 1.9 and then rerun ipa validate:
 
-`$ conda update samtools`
+`conda update samtools`
