@@ -88,6 +88,6 @@ Some users may see the wrong samtools version in their ipa installation:
 samtools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory
 ...`
 
-Please update your samtools version to 1.9:
+Please update your samtools version to 1.9 and then rerun ipa validate:
 
 `$ conda update samtools`
