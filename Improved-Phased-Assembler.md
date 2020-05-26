@@ -65,16 +65,21 @@ IPA can be run locally, or distributed on a cluster. Either mode works well, but
 
 ## Common Solutions
 
-### A. Specify run directory and tmp directory - in case of disk space issues.
+### A. Bioconda installation or activation issues
+
+IPA requires python 3.7+. Please use miniconda3, not miniconda2. We currently only support Linux 64-bit, not MacOS or Linux 32-bit.
+
+
+### B. Specify run directory and tmp directory - in case of disk space issues.
 
 `ipa local --run-dir {myoutdir} --tmp-dir ${PWD} -i {myreads.fastq}`
 
 
-### B. Resume run in local mode
+### C. Resume run in local mode
 
 `ipa local --run-dir {myoutdir} {myreads.fastq} --resume`
 
-### C. Resume run in dist mode
+### D. Resume run in dist mode
 
 After killing the snakemake job and removing processes running on cluster, the first command unlocks the directory and the second relaunches ipa.
 
@@ -82,7 +87,7 @@ After killing the snakemake job and removing processes running on cluster, the f
 
 `ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
 
-### D. Samtools version issue
+### E. Samtools version issue
 
 Some users may see the wrong samtools version in their ipa installation:
 
