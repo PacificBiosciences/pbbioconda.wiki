@@ -43,6 +43,8 @@ If the assembly is run on a single local node with high CPU count, such as 64 co
 This will utilize 16 threads per workflow step, and will allow parallel steps to run as much as 4 jobs simultaneously on the node. We found this to be more efficient than specifying `--nthreads 64 --njobs 1` because many steps are very data I/O dependant.  
 Analogous principle can be applied for machines with more/less cores (e.g. for a machine with 80 cores, one can use `--nthreads 20 --njobs 4`, and similar).
 
+Assembly is very IO heavy, many files are read and written. In local mode, it is best to run on a local drive. Ideally, Solid Disk Drives (SSD), if available. 
+
 ## Typical Workflows
 
 
