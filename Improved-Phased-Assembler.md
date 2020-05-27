@@ -27,7 +27,7 @@ Improved Phased Assembler (IPA) is the official PacBio software for HiFi genome 
 
 `ipa validate`
 
-run it!
+**run IPA!:**
 
 `ipa local -i {myreads.fasta}`
 
