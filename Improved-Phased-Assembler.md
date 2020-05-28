@@ -27,7 +27,7 @@ conda install pbipa
 ipa validate
 ```
 
-**Run IPA!:**
+**Run IPA!**
 ```
 ipa local --nthreads 8 --njobs 1 -i {myreads.fasta}
 ```
