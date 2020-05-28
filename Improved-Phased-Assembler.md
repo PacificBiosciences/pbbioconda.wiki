@@ -65,7 +65,7 @@ Analogous principle can be applied for machines with more/less cores (e.g. for a
 
 **Assembly is very IO heavy, many files are read and written. In local mode, it is best to run on a local drive. Ideally, Solid Disk Drives (SSD), if available.**
 
-## Typical Workflows
+## Examples
 
 ### A. Phased run with polishing
 
@@ -102,6 +102,19 @@ For other cluster submission strings please consult the Snakemake documentation.
 ```
 mkdir -p <myoutdir>/qsub_log
 ipa dist -i <myreads.fastq> --nthreads 24 --njobs 20 --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q default -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"
+```
+
+### G. Downsampling the input dataset
+
+IPA provides the options to automatically downsample the input dataset. To do so, specify these parameters:  
+```
+--genome-size <my_genome_size> --coverage <desired_coverage>
+```
+
+Both parameters either need to be specified, or both should not be specified. If they are not specified, full coverage is used.  
+Example run:
+```
+ipa --genome-size <my_genome_size_in_bp> --coverage <desired_coverage> --no-phase -i <myreads.fastq>
 ```
 
 ## Common Solutions
