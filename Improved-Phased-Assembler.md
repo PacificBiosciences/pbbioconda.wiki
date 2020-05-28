@@ -101,7 +101,7 @@ For other cluster submission strings please consult the Snakemake documentation.
 
 ```
 mkdir -p <myoutdir>/qsub_log
-ipa dist -i <myreads.fastq> --nthreads 24 --njobs 20 --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"
+ipa dist -i <myreads.fastq> --nthreads 24 --njobs 20 --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q default -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"
 ```
 
 ## Common Solutions
@@ -126,9 +126,9 @@ IPA requires Python 3.7+. Please use Miniconda3, not Miniconda2. We currently on
 
 After killing the Snakemake job and removing processes running on cluster, the first command unlocks the directory and the second relaunches ipa.
 
-`ipa dist -i <myreads.fastq> --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp <params.num_threads> -e qsub_log/ -o qsub_log/ -V" --unlock`
+`ipa dist -i <myreads.fastq> --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q default -pe smp <params.num_threads> -e qsub_log/ -o qsub_log/ -V" --unlock`
 
-`ipa dist -i <myreads.fastq> --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
+`ipa dist -i <myreads.fastq> --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q default -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
 
 **Note that to resume an existing run, you need to specify all the inputs and parameters as in the initial run.**
 
