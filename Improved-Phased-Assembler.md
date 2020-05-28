@@ -147,18 +147,28 @@ After killing the Snakemake job and removing processes running on cluster, the f
 
 ### E. Samtools version issue
 
-Some users may see the wrong samtools version in their ipa installation:
-```
-ipa validate
-```
-
+Some users may run into an issue with Samtools after their ipa installation. This can be checked by running `ipa validate`.
+If this happens, you will see an error like this:  
 ```
 Checking dependencies ...
 samtools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory
 ...
 ```
 
-Please update your samtools version to 1.9 and then rerun ipa validate:
+**Solution 1**
+Try updating your Samtools version to 1.9 and then rerun `ipa validate`:
 ```
 conda update samtools
+```
+
+** Solution 2**
+If the above solution doesn't work, try installing Samtools with OpenSSL 1.0 like this:
+```
+conda install -c bioconda samtools openssl=1.0
+```
+
+**Solution 3**
+Other users were successful by specifying this exact order of channels to search for the update, and then install Samtools:
+```
+conda update -c conda-forge -c bioconda -c defaults samtools
 ```
