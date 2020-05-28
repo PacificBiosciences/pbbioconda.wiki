@@ -57,7 +57,7 @@ When IPA is run in the cluster mode (`ipa dist`), the cluster submission paramet
 
 **If the assembly is run on a single local node with high CPU count, such as 64 cores, we recommend a combination of parameters like this to be specified:**
 ```
---nthreads 16 --jobs 4
+--nthreads 16 --njobs 4
 ```
 
 This will utilize 16 threads per workflow step, and will allow parallel steps to run as much as 4 jobs simultaneously on the node. We found this to be more efficient than specifying `--nthreads 64 --njobs 1` because many steps are very data I/O dependant.  
@@ -71,22 +71,22 @@ Analogous principle can be applied for machines with more/less cores (e.g. for a
 
 IPA accepts many input formats:
 ```
-ipa local --nthreads 24 --jobs 1 -i <myreads.fasta/fastq/bam/xml/fofn/fasta.gz/fastq.gz>
+ipa local --nthreads 24 --njobs 1 -i <myreads.fasta/fastq/bam/xml/fofn/fasta.gz/fastq.gz>
 ```
 
 ### B. Phased run with polishing and multiple input files
 ```
-ipa local --nthreads 24 --jobs 1 -i <myreads1.fastq> -i <myreads2.fasta>
+ipa local --nthreads 24 --njobs 1 -i <myreads1.fastq> -i <myreads2.fasta>
 ```
 
 ### C. "Dry run" to test environment and command, specify run directory name
 ```
-ipa local --dry-run --nthreads 24 --jobs 1 --run-dir <myoutdir> -i <myreads.fastq>
+ipa local --dry-run --nthreads 24 --njobs 1 --run-dir <myoutdir> -i <myreads.fastq>
 ```
 
 ### D. Fast draft assembly  (no polishing or phasing)
 ```
-ipa local --no-polish --no-phase --nthreads 24 --jobs 1 -i <myreads.fastq>
+ipa local --no-polish --no-phase --nthreads 24 --njobs 1 -i <myreads.fastq>
 ```
 
 ### E. Haploid assembly with polishing
@@ -100,8 +100,8 @@ The "--cluster-args" string may vary on your system. The following example works
 For other cluster submission strings please consult the Snakemake documentation.
 
 ```
-mkdir -p {myoutdir}/qsub_log
-ipa dist -i {myreads.fastq} --nthreads 24 --jobs 20 --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"
+mkdir -p <myoutdir>/qsub_log
+ipa dist -i <myreads.fastq> --nthreads 24 --njobs 20 --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"
 ```
 
 ## Common Solutions
@@ -113,20 +113,24 @@ IPA requires Python 3.7+. Please use Miniconda3, not Miniconda2. We currently on
 
 ### B. Specify run directory and tmp directory - in case of disk space issues.
 
-`ipa local --run-dir {myoutdir} --tmp-dir ${PWD} -i {myreads.fastq}`
+`ipa local --nthreads 24 --njobs 1 --run-dir <myoutdir> --tmp-dir ${PWD} -i <myreads.fastq>`
 
 
 ### C. Resume run in local mode
 
-`ipa local --run-dir {myoutdir} {myreads.fastq} --resume`
+`ipa local --nthreads 24 --njobs 1 --run-dir <myoutdir> -i <myreads.fast> --resume`
+
+**Note that to resume an existing run, you need to specify all the inputs and parameters as in the initial run.**
 
 ### D. Resume run in dist mode
 
-After killing the snakemake job and removing processes running on cluster, the first command unlocks the directory and the second relaunches ipa.
+After killing the Snakemake job and removing processes running on cluster, the first command unlocks the directory and the second relaunches ipa.
 
-`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V" --unlock`
+`ipa dist -i <myreads.fastq> --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp <params.num_threads> -e qsub_log/ -o qsub_log/ -V" --unlock`
 
-`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
+`ipa dist -i <myreads.fastq> --run-dir <myoutdir> --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
+
+**Note that to resume an existing run, you need to specify all the inputs and parameters as in the initial run.**
 
 ### E. Samtools version issue
 
