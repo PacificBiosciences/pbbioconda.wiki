@@ -34,7 +34,7 @@ ipa local --nthreads 8 --njobs 1 -i {myreads.fasta}
 
 Note:
 - `--nthreads` - specifies number of threads to use per job.
-- `--njobs` specifies how many jobs should be launched at once for the parallel tasks (overlapping, phasing and polishing). This parameter applies to both the `ipa local` and `ipa dist` run modes. Be mindful that for `ipa local` there will be a maximum of `nthreads * njobs` cores utilized for parallel jobs.
+- `--njobs` specifies how many jobs should be launched at once for the parallel tasks (overlapping, phasing and polishing). This parameter applies to both the `ipa local` and `ipa dist` run modes. Be mindful that for `ipa local` there will be a maximum of `nthreads * njobs` cores utilized for parallel jobs. For `ipa dist`, this specifies the number of jobs submitted to the cluster.
 
 For example, if you're running locally on a 24-core machine, this might be a good choice of threads/jobs:
 ```
@@ -49,12 +49,17 @@ Allowing multiple jobs to run at once can make the workflow more efficient.
 
 ## IPA run modes
 
-IPA can be run locally, or distributed on a cluster. Either mode works well, but the local mode is the easiest for new users. Local mode is appropriate for genomes up to human size. Multi Gb genomes or high coverage genomes should be run with higher CPU, 64 cores, if possible. The distributed/cluster submission is for advanced users.
+IPA can be run locally, or distributed on a cluster. The local mode is the easiest for new users to get started.  
+Local mode is appropriate for genomes up to human size. Multi Gb genomes or high coverage genomes should be run with higher CPU count for efficiency (>=64 cores, if possible).
+
+The IPA workflow is implemented using Snakemake.
+When IPA is run in the cluster mode (`ipa dist`), the cluster submission parameters are directly passed to Snakemake for running. Below we provide an example command line to submit jobs to an SGE cluster. For other cluster types, please consult the Snakemake documentation.
 
 **If the assembly is run on a single local node with high CPU count, such as 64 cores, we recommend a combination of parameters like this to be specified:**
 ```
 --nthreads 16 --jobs 4
 ```
+
 This will utilize 16 threads per workflow step, and will allow parallel steps to run as much as 4 jobs simultaneously on the node. We found this to be more efficient than specifying `--nthreads 64 --njobs 1` because many steps are very data I/O dependant.  
 Analogous principle can be applied for machines with more/less cores (e.g. for a machine with 80 cores, one can use `--nthreads 20 --njobs 4`, and similar).
 
@@ -62,46 +67,48 @@ Analogous principle can be applied for machines with more/less cores (e.g. for a
 
 ## Typical Workflows
 
+### A. Phased run with polishing
 
-### A. Diploid run with polishing
+IPA accepts many input formats:
+```
+ipa local --nthreads 24 --jobs 1 -i <myreads.fasta/fastq/bam/xml/fofn/fasta.gz/fastq.gz>
+```
 
-`ipa local -i {myreads.fasta}`
-
-
-### B. Diploid run with polishing and multiple fastq
-
-`ipa local -i {myreads1.fastq} -i {myreads2.fastq}`
-
+### B. Phased run with polishing and multiple input files
+```
+ipa local --nthreads 24 --jobs 1 -i <myreads1.fastq> -i <myreads2.fasta>
+```
 
 ### C. "Dry run" to test environment and command, specify run directory name
-
-`ipa local --dry-run --run-dir {myoutdir} -i {myreads.fastq}`
-
+```
+ipa local --dry-run --nthreads 24 --jobs 1 --run-dir <myoutdir> -i <myreads.fastq>
+```
 
 ### D. Fast draft assembly  (no polishing or phasing)
-
-`ipa local --no-polish --no-phase -i {myreads.fastq}`
-
+```
+ipa local --no-polish --no-phase --nthreads 24 --jobs 1 -i <myreads.fastq>
+```
 
 ### E. Haploid assembly with polishing
+```
+ipa local --no-phase -i <myreads.fastq>
+```
 
-`ipa local --no-phase -i {myreads.fastq}`
-
-
-### F. Diploid run in distributed mode (on cluster)
+### F. Phased run in distributed mode (on cluster)
 
 The "--cluster-args" string may vary on your system. The following example works on an SGE clusters.
+For other cluster submission strings please consult the Snakemake documentation.
 
 ```
 mkdir -p {myoutdir}/qsub_log
-ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"
+ipa dist -i {myreads.fastq} --nthreads 24 --jobs 20 --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"
 ```
 
 ## Common Solutions
 
 ### A. Bioconda installation or activation issues
 
-IPA requires python 3.7+. Please use miniconda3, not miniconda2. We currently only support Linux 64-bit, not MacOS or Linux 32-bit.
+IPA requires Python 3.7+. Please use Miniconda3, not Miniconda2. We currently only support Linux 64-bit, not MacOS or Linux 32-bit.
 
 
 ### B. Specify run directory and tmp directory - in case of disk space issues.
@@ -124,13 +131,17 @@ After killing the snakemake job and removing processes running on cluster, the f
 ### E. Samtools version issue
 
 Some users may see the wrong samtools version in their ipa installation:
+```
+ipa validate
+```
 
-`ipa validate`
-
-`Checking dependencies ...
+```
+Checking dependencies ...
 samtools: error while loading shared libraries: libcrypto.so.1.0.0: cannot open shared object file: No such file or directory
-...`
+...
+```
 
 Please update your samtools version to 1.9 and then rerun ipa validate:
-
-`conda update samtools`
+```
+conda update samtools
+```
