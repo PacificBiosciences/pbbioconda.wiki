@@ -14,22 +14,37 @@ Improved Phased Assembler (IPA) is the official PacBio software for HiFi genome 
 
 ## Quick Start
 
-**setup environment:**
+**Setup environment:**
 
+```
+conda create -n ipa
+conda activate ipa
+conda install pbipa
+```
 
-`conda create -n ipa`
+**Verify installation:**
+```
+ipa validate
+```
 
-`conda activate ipa`
+**Run IPA!:**
+```
+ipa local --nthreads 8 --njobs 1 -i {myreads.fasta}
+```
 
-`conda install pbipa`
+Note:
+- `--nthreads` - specifies number of threads to use per job.
+- `--njobs` specifies how many jobs should be launched at once for the parallel tasks (overlapping, phasing and polishing). This parameter applies to both the `ipa local` and `ipa dist` run modes. Be mindful that for `ipa local` there will be a maximum of `nthreads * njobs` cores utilized for parallel jobs.
 
-**verify installation:**
-
-`ipa validate`
-
-**run IPA!:**
-
-`ipa local -i {myreads.fasta}`
+For example, if you're running locally on a 24-core machine, this might be a good choice of threads/jobs:
+```
+ipa local --nthreads 24 --njobs 1 -i {myreads.fasta}
+```
+And if you are running locally on a 80-core machine, this might be more optimal:
+```
+ipa local --nthreads 20 --njobs 4 -i {myreads.fasta}
+```
+Allowing multiple jobs to run at once can make the workflow more efficient.
 
 
 ## IPA run modes
