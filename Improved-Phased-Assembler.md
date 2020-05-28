@@ -145,7 +145,7 @@ After killing the Snakemake job and removing processes running on cluster, the f
 
 **Note that to resume an existing run, you need to specify all the inputs and parameters as in the initial run.**
 
-### E. Samtools version issue
+### E. Samtools OpenSSL issue
 
 Some users may run into an issue with Samtools after their ipa installation. This can be checked by running `ipa validate`.
 If this happens, you will see an error like this:  
