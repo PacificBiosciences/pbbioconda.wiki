@@ -73,16 +73,14 @@ Analogous principle can be applied for machines with more/less cores (e.g. for a
 `ipa local --no-phase -i {myreads.fastq}`
 
 
-### F. Diploid run with polishing in distributed mode (on cluster)
+### F. Diploid run in distributed mode (on cluster)
 
-"--cluster-args" may vary on your system, this works on an SGE cluster
+The "--cluster-args" string may vary on your system. The following example works on an SGE clusters.
 
-`mkdir {myoutdir}`
-
-`mkdir {myoutdir}/qsub_log`
-
-`ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"`
-
+```
+mkdir -p {myoutdir}/qsub_log
+ipa dist -i {myreads.fastq} --run-dir {myoutdir} --cluster-args "qsub -S /bin/bash -N ipa.{rule} -cwd -q sequel-farm -pe smp {params.num_threads} -e qsub_log/ -o qsub_log/ -V"
+```
 
 ## Common Solutions
 
