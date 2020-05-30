@@ -17,7 +17,7 @@ Improved Phased Assembler (IPA) is the official PacBio software for HiFi genome 
 **Setup environment:**
 
 ```
-conda create -n ipa
+conda create -n ipa -c bioconda -c conda-forge -c defaults
 conda activate ipa
 conda install pbipa
 ```
