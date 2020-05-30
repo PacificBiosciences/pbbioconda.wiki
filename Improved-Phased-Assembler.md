@@ -1,7 +1,7 @@
 
 
 <p align="center">
-<img src="https://github.com/PacificBiosciences/pbipa/blob/develop/doc/IPA-logo-3.png" width="300" align="center">
+<img src="https://github.com/PacificBiosciences/pbipa/blob/master/doc/IPA-logo-3.png" width="300" align="center">
 </p>
 
 **Authors:**
