@@ -31,7 +31,7 @@ ipa validate
 ```
 ipa local --nthreads 8 --njobs 1 -i {myreads.fasta}
 ```
-The resulting primary and associate contigs are in the `14-final` folder. 
+The resulting polished primary and associate contigs are in the `14-final` folder. 
 
 Note:
 - `--nthreads` - specifies number of threads to use per job.
