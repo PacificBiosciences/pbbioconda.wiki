@@ -17,8 +17,8 @@ Yeah, it's a problem for a lot of people. (https://github.com/bioconda/bioconda-
 
 But try this:
 
-    conda install samtools=1.10
-    # or
     conda install samtools=1.9
+    # or
+    conda install samtools=1.10 # might work
 
-For me, that worked. ~cdunn
+For me, `1.9` worked. But I also had to _remove_ `channel_priority: strict`. ~cdunn
