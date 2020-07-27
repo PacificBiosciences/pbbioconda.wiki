@@ -11,3 +11,14 @@ channel_priority: strict
 ```
 That setting is only available with a recent version of **conda** itself (at least 4.6), so you might need to search the web to learn how to update conda.
 ----
+"That didn't help. I still have samtools-1.7 and the openssl compatibility problem.
+
+Yeah, it's a problem for a lot of people. (https://github.com/bioconda/bioconda-recipes/issues/12100)
+
+But try this:
+
+    conda install samtools=1.10
+    # or
+    conda install samtools=1.9
+
+For me, that worked. ~cdunn
