@@ -22,3 +22,9 @@ But try this:
     conda install samtools=1.10 # might work
 
 For me, `1.9` worked. But I also had to _remove_ `channel_priority: strict`. ~cdunn
+
+Another option:
+
+    conda create -n pbipa0 pbipa samtools=1.9
+
+(At the moment, that only works with py3.6, due to another recent regression in Bioconda. We are about to update to htslib-1.10, which should finally solve a lot of problems.)
